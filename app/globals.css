@@ -14,6 +14,8 @@ html {
 body {
   font-family: "Instrument Sans Variable", ui-sans-serif, sans-serif;
   font-weight: 400;
+  /* background-image: url("/noise.png");
+  background-repeat: repeat; */
 }
 
 code,
