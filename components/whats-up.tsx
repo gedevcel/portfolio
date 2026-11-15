@@ -1,13 +1,13 @@
 const items = [
-  { label: "Working on", value: "Software Developer at ThinkUPC" },
-  { label: "Hobbies", value: "Videogames, Gym and Movies" },
-  { label: "Frontend", value: "React and TypeScript" },
+  { label: "working on", value: "software developer at ThinkUPC" },
+  { label: "hobbies", value: "videogames, gym and movies" },
+  { label: "stack", value: "php, laravel, next, typescript" },
 ] as const;
 
 export function WhatsUp() {
   return (
     <section className="mt-16 max-w-lg">
-      <h2 className="font-mono text-sm text-zinc-500">What's up?</h2>
+      <h2 className="font-mono text-sm text-zinc-500">about me</h2>
       <ul className="mt-6 flex flex-col gap-3 font-mono text-sm">
         {items.map((item) => (
           <li
