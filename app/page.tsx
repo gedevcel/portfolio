@@ -16,7 +16,7 @@ export default function Home() {
         <p className="mt-6 max-w-lg text-lg leading-8 text-zinc-300">
           I look for simplicity. In the end, it's the most effective way to build something.
         </p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-zinc-500">
+        <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-zinc-500">
           <span>contact</span>
           <span className="inline-flex min-w-0 items-center gap-2 text-zinc-300">
             <span className="break-all sm:break-normal">

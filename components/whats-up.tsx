@@ -6,7 +6,7 @@ const items = [
 
 export function WhatsUp() {
   return (
-    <section className="mt-16 max-w-lg">
+    <section className="mt-10 max-w-lg">
       <h2 className="font-mono text-sm text-zinc-500">about me</h2>
       <ul className="mt-6 flex flex-col gap-3 font-mono text-sm">
         {items.map((item) => (

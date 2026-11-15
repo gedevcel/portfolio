@@ -1,6 +1,6 @@
 export function Barcelona() {
   return (
-    <section className="mt-8 max-w-70">
+    <section className="mt-10 max-w-60">
       <p className="font-mono text-sm text-zinc-500">Barcelona / ES</p>
       <svg
         viewBox="10 215 916 419"
