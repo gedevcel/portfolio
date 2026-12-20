@@ -6,13 +6,15 @@ export function Footer() {
       </p>
       <nav className="flex gap-4">
         <a
+          target="_blank"
           href="https://github.com/gedevcel"
           className="text-zinc-500 transition-colors hover:text-white"
         >
           github
         </a>
         <a
-          href="https://www.linkedin.com/in/gerard-doncel-gutierrez/"
+          target="_blank"
+          href="https://www.linkedin.com/in/gerarddoncel/"
           className="text-zinc-500 transition-colors hover:text-white"
         >
           linkedin
