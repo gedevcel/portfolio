@@ -1,5 +1,5 @@
 import { Barcelona } from "@/components/barcelona";
-import { CopyEmail } from "@/components/copy-email";
+import { Email } from "@/components/email";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsUp } from "@/components/whats-up";
@@ -22,7 +22,7 @@ export default function Home() {
             <span className="break-all sm:break-normal">
               gerard.doncel.gutierrez@gmail.com
             </span>
-            <CopyEmail email="gerard.doncel.gutierrez@gmail.com" />
+            <Email email="gerard.doncel.gutierrez@gmail.com" />
           </span>
         </p>
         <Barcelona />

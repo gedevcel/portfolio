@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CopyEmail({ email }: { email: string }) {
+export function Email({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {

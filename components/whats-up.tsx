@@ -1,7 +1,7 @@
 const items = [
   { label: "working on", value: "software developer at ThinkUPC" },
   { label: "hobbies", value: "videogames, gym and movies" },
-  { label: "stack", value: "php, laravel, next, typescript" },
+  { label: "stack", value: "php, laravel, react, typescript" },
 ] as const;
 
 export function WhatsUp() {
@@ -30,3 +30,4 @@ export function WhatsUp() {
     </section>
   );
 }
+1
