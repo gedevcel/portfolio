@@ -95,7 +95,7 @@ export function ProjectGallery({
       >
         <div
           ref={thumbRef}
-          className="relative aspect-16/10 overflow-hidden bg-zinc-900"
+          className="relative aspect-16/10 overflow-hidden rounded-lg bg-zinc-900"
         >
           <Image
             src={images[0].src}
@@ -114,6 +114,13 @@ export function ProjectGallery({
         ref={dialogRef}
         aria-label={`${title} gallery`}
         onKeyDown={onKeyDown}
+        onClick={(event) => {
+          // Anywhere outside the image and the controls closes the gallery.
+          const target = event.target as Element;
+          if (!stageRef.current?.contains(target) && !target.closest("button")) {
+            close();
+          }
+        }}
         onCancel={(event) => {
           event.preventDefault();
           close();
@@ -131,7 +138,7 @@ export function ProjectGallery({
             ref={stageRef}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
-            className="relative aspect-16/10 w-full touch-pan-y touch-pinch-zoom overflow-hidden bg-zinc-900 max-md:portrait:aspect-auto max-md:portrait:min-h-0 max-md:portrait:flex-1"
+            className="relative aspect-16/10 w-full touch-pan-y touch-pinch-zoom overflow-hidden rounded-lg bg-zinc-900 max-md:portrait:aspect-auto max-md:portrait:min-h-0 max-md:portrait:flex-1"
           >
             {images.map((image, i) => (
               <Slide

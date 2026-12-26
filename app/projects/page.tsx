@@ -26,13 +26,13 @@ const projects = [
     ],
     images: [
       {
-        src: "/projects/kindle-drop-area.webp",
-        portrait: "/projects/kindle-drop-area-portrait.webp",
-        caption: "drop area",
+        src: "/projects/kindle-cover.webp",
+        portrait: "/projects/kindle-cover-portrait.webp",
+        caption: "cover ready to resize",
       },
       {
-        src: "/projects/kindle-quick-guide.webp",
-        portrait: "/projects/kindle-quick-guide-portrait.webp",
+        src: "/projects/kindle-guide.webp",
+        portrait: "/projects/kindle-guide-portrait.webp",
         caption: "quick guide",
       },
     ],
@@ -63,6 +63,28 @@ const projects = [
         src: "/projects/unix-class-act.webp",
         portrait: "/projects/unix-class-act-portrait.webp",
         caption: "class_act.sh, recent file activity",
+      },
+    ],
+  },
+  {
+    title: "PokéDex App",
+    description:
+      "A Pokédex to browse, search and filter Pokémon and check their stats, powered by the PokéAPI.",
+    stack: "react, javascript, css, vite",
+    links: [
+      { label: "open app", href: "https://pokeindex-app.netlify.app/" },
+      { label: "source", href: "https://github.com/gedevcel/pokedex-api" },
+    ],
+    images: [
+      {
+        src: "/projects/pokedex-all.webp",
+        portrait: "/projects/pokedex-all-portrait.webp",
+        caption: "pokémon list, dark mode",
+      },
+      {
+        src: "/projects/pokedex-gengar.webp",
+        portrait: "/projects/pokedex-gengar-portrait.webp",
+        caption: "gengar's stats",
       },
     ],
   },

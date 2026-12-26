@@ -13,7 +13,7 @@ const jobs = [
     role: "software developer",
     period: "apr 2026 - present",
     description:
-      "Developing custom software for a range of clients. Working with them to analyze requirements, craft solutions that fit their needs and ensure smooth integration, including some Moodle work.",
+      "Developing custom Moodle plugins and integrations with external services. Collaborating with clients, I analyze their needs to craft solutions that fit each one.",
     stack: ["PHP", "JavaScript", "CSS", "PostgreSQL", "MySQL", "Git"],
   },
   {
