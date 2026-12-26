@@ -26,3 +26,12 @@ samp,
   font-family: "Geist Mono Variable", ui-monospace, monospace;
   font-weight: 400;
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
