@@ -16,11 +16,7 @@ export function Header() {
 
   return (
     <header className="grid grid-cols-[1fr_auto] items-center gap-x-6 py-5 font-mono text-sm">
-      <Link
-        href="/"
-        className="text-white"
-        onClick={() => setOpen(false)}
-      >
+      <Link href="/" className="text-white" onClick={() => setOpen(false)}>
         gerard doncel
       </Link>
       <button
