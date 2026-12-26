@@ -2,6 +2,7 @@ import { Barcelona } from "@/components/barcelona";
 import { Email } from "@/components/email";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { PageTitle } from "@/components/page-title";
 import { WhatsUp } from "@/components/whats-up";
 
 export default function Home() {
@@ -9,10 +10,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 pt-16 pb-16">
-        <p className="font-mono text-sm text-zinc-500">software developer</p>
-        <h1 className="mt-4 max-w-md text-3xl font-medium leading-tight tracking-tight">
-          I build things.
-        </h1>
+        <PageTitle label="software developer" title="I build things." />
         <p className="mt-6 max-w-lg text-lg leading-8 text-zinc-300">
           Always looking for simplicity, the most effective way to build something.
         </p>

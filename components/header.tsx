@@ -15,7 +15,19 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="grid grid-cols-[1fr_auto] items-center gap-x-6 py-5 font-mono text-sm">
+    <header
+      className="relative z-50 grid grid-cols-[1fr_auto] items-center gap-x-6 py-5 font-mono text-sm"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
+      <div
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 -z-10 bg-black/40 backdrop-blur-md transition-opacity duration-300 motion-reduce:transition-none sm:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
       <Link href="/" className="text-white" onClick={() => setOpen(false)}>
         gerard doncel
       </Link>
@@ -30,9 +42,10 @@ export function Header() {
       </button>
       <nav
         id="site-nav"
+        data-open={open}
         className={
           open
-            ? "col-span-2 mt-4 flex flex-col items-end gap-3 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0 sm:flex-row sm:gap-4"
+            ? "absolute top-14 right-0 flex flex-col items-end gap-3 sm:static sm:col-start-2 sm:row-start-1 sm:flex-row sm:gap-4"
             : "hidden sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:flex sm:gap-4"
         }
       >

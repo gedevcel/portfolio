@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { PageTitle } from "@/components/page-title";
 import { ProjectGallery } from "@/components/project-gallery";
 
 export const metadata: Metadata = {
@@ -72,10 +73,8 @@ export default function Projects() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 pt-16 pb-16">
-        <h1 className="max-w-md text-3xl font-medium leading-tight tracking-tight">
-          projects
-        </h1>
-        <div className="mt-12 flex flex-col gap-16">
+        <PageTitle label="things i've made" title="projects" />
+        <div className="mt-10 flex flex-col gap-16">
           {projects.map((project) => (
             <article
               key={project.title}

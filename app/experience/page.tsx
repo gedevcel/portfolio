@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { PageTitle } from "@/components/page-title";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -54,10 +55,8 @@ export default function Experience() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 pt-16 pb-16">
-        <h1 className="max-w-md text-3xl font-medium leading-tight tracking-tight">
-          experience
-        </h1>
-        <ol className="mt-12 flex flex-col gap-12">
+        <PageTitle label="where i've worked" title="experience" />
+        <ol className="mt-10 flex flex-col gap-12">
           {jobs.map((job) => (
             <li
               key={job.company}

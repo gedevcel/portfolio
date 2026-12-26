@@ -9,6 +9,8 @@
 
 html {
   color-scheme: dark;
+  /* Same margins on pages with and without a scrollbar. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -29,6 +31,12 @@ samp,
 
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+@media (width < 40rem) {
+  html:has(#site-nav[data-open="true"]) {
+    overflow: hidden;
+  }
 }
 
 ::view-transition-group(*) {
