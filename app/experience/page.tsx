@@ -1,54 +1,14 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { PageTitle } from "@/components/page-title";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { PageTitle } from "@/components/layout/page-title";
+import { jobs } from "@/data/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
+  description:
+    "Where Gerard Doncel has worked as a software developer: ThinkUPC, eAgora, 3&Punt and Namastech.",
 };
-
-const jobs = [
-  {
-    company: "ThinkUPC",
-    role: "software developer",
-    period: "apr 2026 - present",
-    description:
-      "Developing custom Moodle plugins and integrations with external services. Collaborating with clients, I analyze their needs to craft solutions that fit each one.",
-    stack: ["PHP", "JavaScript", "CSS", "PostgreSQL", "MySQL", "Git"],
-  },
-  {
-    company: "eAgora",
-    role: "full-stack developer",
-    period: "oct 2024 - oct 2025",
-    description:
-      "Working with a development team to enhance the main platform, including integrating and refining APIs and endpoints, while also managing a dashboard that allows for a variety of actions.",
-    stack: [
-      "Laravel",
-      "Livewire",
-      "AlpineJS",
-      "JavaScript",
-      "Tailwind",
-      "MySQL",
-      "Git",
-    ],
-  },
-  {
-    company: "3&Punt",
-    role: "backend developer",
-    period: "jan 2023 - oct 2024",
-    description:
-      "Developing quality Moodle plugins and integrations. Utilizing technologies to enhance the Moodle e-learning experience. Collaborating with clients, I analyze requirements to craft optimal solutions and ensure smooth integration.",
-    stack: ["PHP", "JavaScript", "Bootstrap", "MySQL", "Git", "Moodle"],
-  },
-  {
-    company: "Namastech",
-    role: "full-stack developer",
-    period: "apr 2022 - sep 2022",
-    description:
-      "Fixing general bugs of their web application (4DMOVIN). Development of small tools to improve web utility. Building WordPress sites, including landing pages, working with WooCommerce.",
-    stack: ["PHP", "Angular", "TypeScript", "WordPress", "CSS", "MySQL", "Git"],
-  },
-] as const;
 
 export default function Experience() {
   return (

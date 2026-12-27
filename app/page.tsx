@@ -1,9 +1,9 @@
-import { Barcelona } from "@/components/barcelona";
-import { Email } from "@/components/email";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { PageTitle } from "@/components/page-title";
-import { WhatsUp } from "@/components/whats-up";
+import { Barcelona } from "@/components/home/barcelona";
+import { Email } from "@/components/home/email";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { PageTitle } from "@/components/layout/page-title";
+import { WhatsUp } from "@/components/home/whats-up";
 
 export default function Home() {
   return (

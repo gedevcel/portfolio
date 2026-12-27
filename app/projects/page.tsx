@@ -1,94 +1,15 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { PageTitle } from "@/components/page-title";
-import { ProjectGallery } from "@/components/project-gallery";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { PageTitle } from "@/components/layout/page-title";
+import { ProjectGallery } from "@/components/projects/project-gallery";
+import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
+  description:
+    "Things Gerard Doncel has made: Kindle Cover Formatter, UNIX System Scripts and PokéDex App.",
 };
-
-const projects = [
-  {
-    title: "Kindle Cover Formatter",
-    description:
-      "A tool to resize, edit and format book cover images to fit perfectly on your e-reader.",
-    stack: "react, typescript, tailwind, vite",
-    links: [
-      {
-        label: "open app",
-        href: "https://kindle-cover-formatter.gerarddoncel.dev/",
-      },
-      {
-        label: "source",
-        href: "https://github.com/gedevcel/kindle-cover-formatter",
-      },
-    ],
-    images: [
-      {
-        src: "/projects/kindle-cover.webp",
-        portrait: "/projects/kindle-cover-portrait.webp",
-        caption: "cover ready to resize",
-      },
-      {
-        src: "/projects/kindle-guide.webp",
-        portrait: "/projects/kindle-guide-portrait.webp",
-        caption: "quick guide",
-      },
-    ],
-  },
-  {
-    title: "UNIX System Scripts",
-    description:
-      "A collection of Bash scripts for system administration and user management on Unix-like systems.",
-    stack: "bash, linux",
-    links: [
-      {
-        label: "source",
-        href: "https://github.com/gedevcel/unix-system-scripts",
-      },
-    ],
-    images: [
-      {
-        src: "/projects/unix-user-stats.webp",
-        portrait: "/projects/unix-user-stats-portrait.webp",
-        caption: "user_stats.sh, logins and cpu per user",
-      },
-      {
-        src: "/projects/unix-ocupation.webp",
-        portrait: "/projects/unix-ocupation-portrait.webp",
-        caption: "ocupation.sh, disk usage limits",
-      },
-      {
-        src: "/projects/unix-class-act.webp",
-        portrait: "/projects/unix-class-act-portrait.webp",
-        caption: "class_act.sh, recent file activity",
-      },
-    ],
-  },
-  {
-    title: "PokéDex App",
-    description:
-      "A Pokédex to browse, search and filter Pokémon and check their stats, powered by the PokéAPI.",
-    stack: "react, javascript, css, vite",
-    links: [
-      { label: "open app", href: "https://pokeindex-app.netlify.app/" },
-      { label: "source", href: "https://github.com/gedevcel/pokedex-api" },
-    ],
-    images: [
-      {
-        src: "/projects/pokedex-all.webp",
-        portrait: "/projects/pokedex-all-portrait.webp",
-        caption: "pokémon list, dark mode",
-      },
-      {
-        src: "/projects/pokedex-gengar.webp",
-        portrait: "/projects/pokedex-gengar-portrait.webp",
-        caption: "gengar's stats",
-      },
-    ],
-  },
-] as const;
 
 export default function Projects() {
   return (

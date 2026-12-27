@@ -54,7 +54,11 @@ export function ProjectGallery({
   function open() {
     morph(thumbRef.current, stageRef.current, () => {
       flushSync(() => setIndex(0));
-      if (!dialogRef.current?.open) dialogRef.current?.showModal();
+      const dialog = dialogRef.current;
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      // Otherwise the browser focuses [close] and draws its focus ring on it.
+      dialog.focus();
     });
   }
 
@@ -112,6 +116,7 @@ export function ProjectGallery({
 
       <dialog
         ref={dialogRef}
+        tabIndex={-1}
         aria-label={`${title} gallery`}
         onKeyDown={onKeyDown}
         onClick={(event) => {
@@ -125,7 +130,7 @@ export function ProjectGallery({
           event.preventDefault();
           close();
         }}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-black text-white backdrop:bg-black"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-black text-white outline-none backdrop:bg-black"
       >
         <div className="mx-auto flex h-full w-full max-w-[min(1200px,calc((100dvh-10rem)*1.6+3rem))] flex-col justify-center gap-4 px-6 font-mono text-sm max-md:portrait:px-4 max-md:portrait:py-4">
           <div className="flex justify-between gap-6">

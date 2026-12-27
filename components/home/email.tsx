@@ -20,7 +20,7 @@ export function Email({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-label={copied ? "Copied" : "Copy email"}
-      className="inline-flex shrink-0 text-zinc-500 transition-colors hover:text-white"
+      className="inline-flex shrink-0 text-zinc-500 transition-colors hover:text-white hover:cursor-pointer"
     >
       {copied ? (
         <svg
