@@ -17,7 +17,7 @@ export default function Home() {
         <section className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-between gap-12 pt-16 pb-16 sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-start sm:pt-28 sm:pb-24">
           <div className="min-w-0 sm:flex-[999_1_28rem]">
             <p className="font-mono text-sm text-zinc-400">
-              software developer · barcelona
+              software developer
             </p>
             <h1 className="mt-5 text-[3.25rem] leading-[0.98] font-medium tracking-[-0.045em] sm:mt-6 sm:text-7xl md:text-[5.5rem] md:leading-[0.95]">
               I build things.
