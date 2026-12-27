@@ -3,7 +3,7 @@ export const projects = [
     title: "Kindle Cover Formatter",
     description:
       "A tool to resize, edit and format book cover images to fit perfectly on your e-reader.",
-    stack: "react, typescript, tailwind, vite",
+    stack: "react, typescript, tailwind",
     links: [
       {
         label: "open app",
@@ -41,17 +41,20 @@ export const projects = [
     images: [
       {
         src: "/images/projects/unix-system-scripts/user-stats.webp",
-        portrait: "/images/projects/unix-system-scripts/user-stats-portrait.webp",
+        portrait:
+          "/images/projects/unix-system-scripts/user-stats-portrait.webp",
         caption: "user_stats.sh, logins and cpu per user",
       },
       {
         src: "/images/projects/unix-system-scripts/ocupation.webp",
-        portrait: "/images/projects/unix-system-scripts/ocupation-portrait.webp",
+        portrait:
+          "/images/projects/unix-system-scripts/ocupation-portrait.webp",
         caption: "ocupation.sh, disk usage limits",
       },
       {
         src: "/images/projects/unix-system-scripts/class-act.webp",
-        portrait: "/images/projects/unix-system-scripts/class-act-portrait.webp",
+        portrait:
+          "/images/projects/unix-system-scripts/class-act-portrait.webp",
         caption: "class_act.sh, recent file activity",
       },
     ],

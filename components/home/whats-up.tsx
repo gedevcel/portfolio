@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SectionHeading } from "./section-heading";
 
 const letterboxd = "https://letterboxd.com/Umigame/";
 const goodreads = "https://www.goodreads.com/user/show/112720886-gerard";
@@ -60,18 +61,13 @@ const items: { label: string; value: ReactNode }[] = [
 
 export function WhatsUp() {
   return (
-    <section className="flex flex-wrap gap-x-12 gap-y-10 py-16 sm:py-24">
-      <h2 className="flex-[1_1_16rem] text-2xl font-medium tracking-tight sm:text-3xl">
-        <span className="mr-4 align-middle font-mono text-sm tracking-normal text-zinc-400">
-          03
-        </span>
-        About me
-      </h2>
-      <dl className="grid flex-[2_1_28rem] gap-8 sm:grid-cols-3">
+    <section className="grid gap-x-8 gap-y-10 py-16 sm:py-24 md:grid-cols-[12rem_1fr]">
+      <SectionHeading number="03" title="About me" />
+      <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-3">
         {items.map((item) => (
           <div key={item.label}>
             <dt className="font-mono text-[13px] text-zinc-400">{item.label}</dt>
-            <dd className="mt-2.5 text-lg leading-7">{item.value}</dd>
+            <dd className="mt-3 text-lg leading-7 text-balance">{item.value}</dd>
           </div>
         ))}
       </dl>

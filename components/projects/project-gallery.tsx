@@ -11,14 +11,17 @@ export type ProjectImage = {
   caption: string;
 };
 
-const control = "text-zinc-500 transition-colors hover:text-white";
+const control = "text-zinc-400 transition-colors hover:text-white";
 
 export function ProjectGallery({
   title,
   images,
+  showCount = true,
 }: {
   title: string;
   images: readonly ProjectImage[];
+  /** Shows "[view N images]" under the thumbnail. */
+  showCount?: boolean;
 }) {
   const thumbRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -106,12 +109,14 @@ export function ProjectGallery({
             alt=""
             fill
             sizes="(min-width: 768px) 480px, 100vw"
-            className="object-cover brightness-75 grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+            className="object-cover object-top brightness-75 grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
           />
         </div>
-        <span className="mt-3 block text-zinc-500 transition-colors group-hover:text-white">
-          [view {images.length} images]
-        </span>
+        {showCount && (
+          <span className="mt-3 block text-zinc-400 transition-colors group-hover:text-white">
+            [view {images.length} images]
+          </span>
+        )}
       </button>
 
       <dialog
@@ -155,7 +160,7 @@ export function ProjectGallery({
             ))}
           </div>
           <div className="flex justify-between gap-6">
-            <p aria-live="polite" className="text-zinc-500">
+            <p aria-live="polite" className="text-zinc-400">
               {index + 1}/{images.length} {images[index].caption}
             </p>
             <div className="flex shrink-0 gap-4">

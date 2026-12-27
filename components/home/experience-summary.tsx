@@ -3,7 +3,7 @@ import { SectionHeading } from "./section-heading";
 
 export function ExperienceSummary() {
   return (
-    <section className="border-b border-zinc-800 py-16 sm:py-24">
+    <section className="py-16 sm:py-24">
       <SectionHeading
         number="02"
         title="Experience"
@@ -20,7 +20,9 @@ export function ExperienceSummary() {
             </span>
             <span className="min-w-0 flex-1 basis-full text-lg font-medium sm:basis-64 sm:text-xl">
               {job.company}{" "}
-              <span className="font-normal text-zinc-400">· {job.role}</span>
+              <span className="font-normal text-zinc-400">
+                <span className="mx-1.5">·</span> {job.role}
+              </span>
             </span>
             <span className="hidden font-mono text-[13px] text-zinc-400 md:block">
               {job.stack

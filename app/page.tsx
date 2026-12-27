@@ -12,7 +12,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        <section className="flex flex-wrap items-end gap-12 border-b border-zinc-800 pt-16 pb-16 sm:pt-28 sm:pb-24">
+        <section className="flex flex-wrap items-end gap-12 pt-16 pb-16 sm:pt-28 sm:pb-24">
           <div className="min-w-0 flex-[999_1_28rem]">
             <p className="font-mono text-sm text-zinc-400">
               software developer · barcelona
