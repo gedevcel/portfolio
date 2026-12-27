@@ -14,17 +14,19 @@ export default function Home() {
         <p className="mt-6 max-w-lg text-lg leading-8 text-zinc-300">
           Always looking for simplicity, the most effective way to build something.
         </p>
-        <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-zinc-500">
-          <span>contact</span>
-          <span className="inline-flex min-w-0 items-center gap-2 text-zinc-300">
-            <span className="break-all sm:break-normal">
-              gerard.doncel.gutierrez@gmail.com
-            </span>
-            <Email email="gerard.doncel.gutierrez@gmail.com" />
-          </span>
-        </p>
-        <Barcelona />
-        <WhatsUp />
+        <div className="mt-12 flex flex-col gap-12">
+          <section className="grid gap-x-8 gap-y-3 sm:grid-cols-[12rem_1fr]">
+            <h2 className="font-mono text-sm text-zinc-500">contact</h2>
+            <p className="flex min-w-0 items-center gap-2 font-mono text-sm text-zinc-300">
+              <span className="break-all sm:break-normal">
+                gerard.doncel.gutierrez@gmail.com
+              </span>
+              <Email email="gerard.doncel.gutierrez@gmail.com" />
+            </p>
+          </section>
+          <Barcelona />
+          <WhatsUp />
+        </div>
       </main>
       <Footer />
     </div>
