@@ -62,7 +62,7 @@ export function WhatsUp() {
   return (
     <section className="grid gap-x-8 gap-y-3 sm:grid-cols-[12rem_1fr]">
       <h2 className="font-mono text-sm text-zinc-500">about me</h2>
-      <ul className="flex max-w-lg flex-col gap-3 font-mono text-sm">
+      <ul className="flex min-w-0 max-w-lg flex-col gap-3 font-mono text-sm">
         {items.map((item) => (
           <li
             key={item.label}

@@ -17,8 +17,10 @@ body {
   width: 100vw;
   font-family: "Instrument Sans Variable", ui-sans-serif, sans-serif;
   font-weight: 400;
-  /* Subtle grain over the black. */
-  background-image: url("/images/noise.png");
+  /* Grain under a black layer: raise its opacity for a subtler grain. */
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)),
+    url("/images/noise.png");
   background-repeat: repeat;
 }
 

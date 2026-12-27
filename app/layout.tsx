@@ -4,8 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gerarddoncel.dev"),
   title: {
-    default: "Gerard Doncel - Software Developer",
-    template: "%s - Gerard Doncel",
+    default: "Gerard Doncel • Software Developer",
+    template: "%s • Gerard Doncel",
   },
   description:
     "Software developer based in Barcelona, working with PHP, Laravel, React and TypeScript. Always looking for simplicity, the most effective way to build something.",
