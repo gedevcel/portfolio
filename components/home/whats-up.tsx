@@ -39,12 +39,13 @@ function HobbyLink({
 }
 
 const items: { label: string; value: ReactNode }[] = [
-  { label: "working on", value: "software developer at ThinkUPC" },
+  { label: "working on", value: "Software developer at ThinkUPC" },
+  { label: "stack", value: "PHP, Laravel, React, TypeScript" },
   {
     label: "hobbies",
     value: (
       <>
-        videogames, gym,{" "}
+        Videogames, gym,{" "}
         <HobbyLink href={letterboxd} title="my letterboxd">
           movies
         </HobbyLink>{" "}
@@ -55,32 +56,25 @@ const items: { label: string; value: ReactNode }[] = [
       </>
     ),
   },
-  { label: "stack", value: "php, laravel, react, typescript" },
 ];
 
 export function WhatsUp() {
   return (
-    <section className="grid gap-x-8 gap-y-3 sm:grid-cols-[12rem_1fr]">
-      <h2 className="font-mono text-sm text-zinc-500">about me</h2>
-      <ul className="flex min-w-0 max-w-lg flex-col gap-3 font-mono text-sm">
+    <section className="flex flex-wrap gap-x-12 gap-y-10 py-16 sm:py-24">
+      <h2 className="flex-[1_1_16rem] text-2xl font-medium tracking-tight sm:text-3xl">
+        <span className="mr-4 align-middle font-mono text-sm tracking-normal text-zinc-400">
+          03
+        </span>
+        About me
+      </h2>
+      <dl className="grid flex-[2_1_28rem] gap-8 sm:grid-cols-3">
         {items.map((item) => (
-          <li
-            key={item.label}
-            className="flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:flex-nowrap"
-          >
-            <span className="shrink-0 text-zinc-300">{item.label}</span>
-            <span
-              aria-hidden
-              className="hidden min-w-5 flex-1 overflow-hidden tracking-[0.3em] text-zinc-700 sm:block"
-            >
-              ................................................................
-            </span>
-            <span className="basis-full text-zinc-500 sm:basis-auto sm:text-right">
-              {item.value}
-            </span>
-          </li>
+          <div key={item.label}>
+            <dt className="font-mono text-[13px] text-zinc-400">{item.label}</dt>
+            <dd className="mt-2.5 text-lg leading-7">{item.value}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </section>
   );
 }
