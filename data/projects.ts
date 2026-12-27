@@ -7,7 +7,7 @@ export const projects = [
     links: [
       {
         label: "open app",
-        href: "https://kindle-cover-formatter.gerarddoncel.dev/",
+        href: "https://ecover.gedevcel.dev/",
       },
       {
         label: "source",
