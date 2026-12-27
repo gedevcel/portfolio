@@ -61,9 +61,9 @@ const items: { label: string; value: ReactNode }[] = [
 
 export function WhatsUp() {
   return (
-    <section className="grid gap-x-8 gap-y-10 py-16 sm:py-24 md:grid-cols-[12rem_1fr]">
+    <section className="grid gap-x-8 gap-y-10 py-16 sm:py-24 lg:grid-cols-[17rem_1fr]">
       <SectionHeading number="03" title="About me" />
-      <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-3">
+      <dl className="grid gap-x-8 gap-y-10 sm:grid-cols-3">
         {items.map((item) => (
           <div key={item.label}>
             <dt className="font-mono text-[13px] text-zinc-400">{item.label}</dt>
