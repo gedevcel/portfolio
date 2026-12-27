@@ -9,15 +9,17 @@
 
 html {
   color-scheme: dark;
-  /* Same margins on pages with and without a scrollbar. */
-  scrollbar-gutter: stable;
+  overflow-x: hidden;
 }
 
 body {
+  /* Ignores the scrollbar, so margins match on pages with and without one. */
+  width: 100vw;
   font-family: "Instrument Sans Variable", ui-sans-serif, sans-serif;
   font-weight: 400;
-  /* background-image: url("/images/noise.png");
-  background-repeat: repeat; */
+  /* Subtle grain over the black. */
+  background-image: url("/images/noise.png");
+  background-repeat: repeat;
 }
 
 code,
