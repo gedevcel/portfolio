@@ -86,10 +86,16 @@ export function ProjectGallery({
   function onTouchEnd(event: TouchEvent) {
     const start = touchStart.current;
     touchStart.current = null;
-    if (!start) return;
+    // While zoomed in, one finger pans the image instead of swiping.
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    if (stageRef.current) {
+      stageRef.current.style.touchAction = zoomed ? "auto" : "";
+    }
+    if (!start || zoomed) return;
     const dx = event.changedTouches[0].clientX - start.x;
     const dy = event.changedTouches[0].clientY - start.y;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    if (dy < -60 && Math.abs(dy) > Math.abs(dx)) close();
   }
 
   return (
@@ -148,7 +154,7 @@ export function ProjectGallery({
             ref={stageRef}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
-            className="relative aspect-16/10 w-full touch-pan-y touch-pinch-zoom overflow-hidden rounded-lg bg-zinc-900 max-md:portrait:aspect-auto max-md:portrait:min-h-0 max-md:portrait:flex-1"
+            className="relative aspect-16/10 w-full touch-pinch-zoom overflow-hidden rounded-lg bg-zinc-900 max-md:portrait:aspect-auto max-md:portrait:min-h-0 max-md:portrait:flex-1"
           >
             {images.map((image, i) => (
               <Slide

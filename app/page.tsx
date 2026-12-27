@@ -12,8 +12,10 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        <section className="flex flex-wrap items-end gap-12 pt-16 pb-16 sm:pt-28 sm:pb-24">
-          <div className="min-w-0 flex-[999_1_28rem]">
+        {/* On phones it fills the screen (minus the 3.75rem header), so the next
+            section never shows up cut off. */}
+        <section className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-between gap-12 pt-16 pb-16 sm:min-h-0 sm:flex-row sm:flex-wrap sm:items-end sm:justify-start sm:pt-28 sm:pb-24">
+          <div className="min-w-0 sm:flex-[999_1_28rem]">
             <p className="font-mono text-sm text-zinc-400">
               software developer · barcelona
             </p>
@@ -37,7 +39,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Barcelona className="w-full flex-[1_1_18rem] sm:max-w-[23.75rem]" />
+          <Barcelona className="w-full sm:flex-[1_1_18rem] sm:max-w-[23.75rem]" />
         </section>
         <SelectedWork />
         <ExperienceSummary />
