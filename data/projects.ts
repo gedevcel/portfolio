@@ -16,14 +16,18 @@ export const projects = [
     ],
     images: [
       {
-        src: "/images/projects/kindle-cover-formatter/cover.webp",
-        portrait: "/images/projects/kindle-cover-formatter/cover-portrait.webp",
-        caption: "cover ready to resize",
+        src: "/images/projects/kindle-cover-formatter/framed.webp",
+        portrait: "/images/projects/kindle-cover-formatter/device-portrait.webp",
+        caption: "cover on a kindle",
       },
       {
-        src: "/images/projects/kindle-cover-formatter/guide.webp",
-        portrait: "/images/projects/kindle-cover-formatter/guide-portrait.webp",
-        caption: "quick guide",
+        portrait: "/images/projects/kindle-cover-formatter/fit-portrait.webp",
+        caption: "fit and background",
+      },
+      {
+        src: "/images/projects/kindle-cover-formatter/start.webp",
+        portrait: "/images/projects/kindle-cover-formatter/drop-portrait.webp",
+        caption: "drop a cover to start",
       },
     ],
   },

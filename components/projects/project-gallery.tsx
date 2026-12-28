@@ -1,21 +1,36 @@
 "use client";
 
 import Image, { getImageProps } from "next/image";
-import { type KeyboardEvent, type TouchEvent, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type TouchEvent,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { flushSync } from "react-dom";
 
 export type ProjectImage = {
-  src: string;
+  /** Without it, the image only appears on upright phones. */
+  src?: string;
   /** Shown instead of `src` when the gallery opens on an upright phone. */
   portrait: string;
   caption: string;
 };
 
+const phone = "(max-width: 767px) and (orientation: portrait)";
+
+function subscribeToPhone(onChange: () => void) {
+  const query = window.matchMedia(phone);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 const control = "text-zinc-400 transition-colors hover:text-white";
 
 export function ProjectGallery({
   title,
-  images,
+  images: allImages,
   showCount = true,
 }: {
   title: string;
@@ -27,7 +42,16 @@ export function ProjectGallery({
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const [index, setIndex] = useState(0);
+  const [position, setPosition] = useState(0);
+  const onPhone = useSyncExternalStore(
+    subscribeToPhone,
+    () => window.matchMedia(phone).matches,
+    () => false,
+  );
+  const images = onPhone ? allImages : allImages.filter((image) => image.src);
+  // Turning the phone can leave fewer images than the current position.
+  const index = Math.min(position, images.length - 1);
+  const cover = allImages.find((image) => image.src)?.src;
 
   // Morphs the thumbnail into the large image, where the browser supports it.
   function morph(
@@ -56,7 +80,7 @@ export function ProjectGallery({
 
   function open() {
     morph(thumbRef.current, stageRef.current, () => {
-      flushSync(() => setIndex(0));
+      flushSync(() => setPosition(0));
       const dialog = dialogRef.current;
       if (!dialog || dialog.open) return;
       dialog.showModal();
@@ -70,7 +94,7 @@ export function ProjectGallery({
   }
 
   function move(offset: number) {
-    setIndex((value) => (value + offset + images.length) % images.length);
+    setPosition((index + offset + images.length) % images.length);
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -110,13 +134,15 @@ export function ProjectGallery({
           ref={thumbRef}
           className="relative aspect-16/10 overflow-hidden rounded-lg bg-zinc-900"
         >
-          <Image
-            src={images[0].src}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="object-cover object-top brightness-75 grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
-          />
+          {cover && (
+            <Image
+              src={cover}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="object-cover object-top brightness-75 grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+            />
+          )}
         </div>
         {showCount && (
           <span className="mt-3 block text-zinc-400 transition-colors group-hover:text-white">
@@ -158,7 +184,7 @@ export function ProjectGallery({
           >
             {images.map((image, i) => (
               <Slide
-                key={image.src}
+                key={image.portrait}
                 image={image}
                 active={i === index}
                 loading={i === 0 ? "eager" : "lazy"}
@@ -200,12 +226,15 @@ function Slide({
     loading,
   };
   const { props: portrait } = getImageProps({ ...common, src: image.portrait });
-  const { props: landscape } = getImageProps({ ...common, src: image.src });
+  const { props: landscape } = getImageProps({
+    ...common,
+    src: image.src ?? image.portrait,
+  });
 
   return (
     <picture>
       <source
-        media="(max-width: 767px) and (orientation: portrait)"
+        media={phone}
         srcSet={portrait.srcSet}
         sizes={portrait.sizes}
       />
