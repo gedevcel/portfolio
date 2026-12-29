@@ -1,6 +1,7 @@
+// The first two also show up as "Selected work" on the home page.
 export const projects = [
   {
-    title: "Kindle Cover Formatter",
+    title: "eBook Cover Formatter",
     description:
       "A tool to resize, edit and format book cover images to fit perfectly on your e-reader.",
     stack: "react, typescript, tailwind",
@@ -17,7 +18,8 @@ export const projects = [
     images: [
       {
         src: "/images/projects/kindle-cover-formatter/framed.webp",
-        portrait: "/images/projects/kindle-cover-formatter/device-portrait.webp",
+        portrait:
+          "/images/projects/kindle-cover-formatter/device-portrait.webp",
         caption: "cover on a kindle",
       },
       {
@@ -28,6 +30,28 @@ export const projects = [
         src: "/images/projects/kindle-cover-formatter/start.webp",
         portrait: "/images/projects/kindle-cover-formatter/drop-portrait.webp",
         caption: "drop a cover to start",
+      },
+    ],
+  },
+  {
+    title: "PokéDex",
+    description:
+      "A Pokédex to browse, search and filter Pokémon and check their stats, powered by the PokéAPI.",
+    stack: "react, javascript, css, vite",
+    links: [
+      { label: "open app", href: "https://pokedex.gedevcel.dev/" },
+      { label: "source", href: "https://github.com/gedevcel/pokedex-api" },
+    ],
+    images: [
+      {
+        src: "/images/projects/pokedex/list.webp",
+        portrait: "/images/projects/pokedex/list-portrait.webp",
+        caption: "pokémon list",
+      },
+      {
+        src: "/images/projects/pokedex/gastly.webp",
+        portrait: "/images/projects/pokedex/gastly-portrait.webp",
+        caption: "gastly's stats",
       },
     ],
   },
@@ -60,28 +84,6 @@ export const projects = [
         portrait:
           "/images/projects/unix-system-scripts/class-act-portrait.webp",
         caption: "class_act.sh, recent file activity",
-      },
-    ],
-  },
-  {
-    title: "PokéDex App",
-    description:
-      "A Pokédex to browse, search and filter Pokémon and check their stats, powered by the PokéAPI.",
-    stack: "react, javascript, css, vite",
-    links: [
-      { label: "open app", href: "https://pokeindex-app.netlify.app/" },
-      { label: "source", href: "https://github.com/gedevcel/pokedex-api" },
-    ],
-    images: [
-      {
-        src: "/images/projects/pokedex/all.webp",
-        portrait: "/images/projects/pokedex/all-portrait.webp",
-        caption: "pokémon list, dark mode",
-      },
-      {
-        src: "/images/projects/pokedex/gengar.webp",
-        portrait: "/images/projects/pokedex/gengar-portrait.webp",
-        caption: "gengar's stats",
       },
     ],
   },
