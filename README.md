@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# gerard doncel • portfolio
 
-## Getting Started
+My personal site: who I am, what I've built and where I've worked. Live at [gerarddoncel.com](https://www.gerarddoncel.com).
 
-First, run the development server:
+![Home page](docs/home.webp)
+
+| Projects | Gallery |
+| --- | --- |
+| ![Projects page](docs/projects.webp) | ![Project gallery](docs/gallery.webp) |
+
+<p align="center">
+  <img src="docs/home-mobile.webp" width="30%" alt="Home page on a phone">
+  <img src="docs/projects-mobile.webp" width="30%" alt="Projects page on a phone">
+  <img src="docs/gallery-mobile.webp" width="30%" alt="Project gallery on a phone">
+</p>
+
+## Stack
+
+Next.js 16, React 19, TypeScript and Tailwind CSS 4.
+
+## Run it
+
+Needs [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+pnpm start    # serve the production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/                  pages, metadata, icons and global styles
+├── page.tsx          /
+├── projects/         /projects
+└── experience/       /experience
+components/
+├── home/             home sections and the Barcelona skyline
+├── layout/           header, footer, page titles
+└── projects/         image gallery
+data/
+├── projects.ts       every project: text, links and images
+└── experience.ts     every job
+public/images/        project images and background noise
+assets/               original logo and skyline files, not served
+docs/                 screenshots for this README
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Add a project
 
-## Learn More
+1. Put the images in `public/images/projects/<name>/`.
+2. Add an entry to `data/projects.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+The first two projects in the list also show up as "Selected work" on the home page.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each image has a `src` (landscape) and a `portrait` version for phones. Leave out `src` to show it only on phones, or set `center: true` to crop both ends evenly instead of keeping the top.
