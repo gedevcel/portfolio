@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Things Gerard Doncel has made: eBook Cover Formatter, PokéDex App and UNIX System Scripts.",
+    "Things Gerard Doncel has made: eBook Cover Formatter, Bare, PokéDex and UNIX System Scripts.",
 };
 
 export default function Projects() {

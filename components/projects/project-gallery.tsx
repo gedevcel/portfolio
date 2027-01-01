@@ -16,6 +16,8 @@ export type ProjectImage = {
   /** Shown instead of `src` when the gallery opens on an upright phone. */
   portrait: string;
   caption: string;
+  /** Crops both ends evenly instead of keeping the top. */
+  center?: boolean;
 };
 
 const phone = "(max-width: 767px) and (orientation: portrait)";
@@ -242,9 +244,9 @@ function Slide({
         {...landscape}
         alt={image.caption}
         aria-hidden={!active}
-        className={`object-cover object-top transition-opacity duration-500 motion-reduce:transition-none ${
-          active ? "opacity-100" : "opacity-0"
-        }`}
+        className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+          image.center ? "object-center" : "object-top"
+        } ${active ? "opacity-100" : "opacity-0"}`}
       />
     </picture>
   );

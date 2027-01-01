@@ -19,7 +19,7 @@ export function SelectedWork() {
               images={project.images}
               showCount={false}
             />
-            <div>
+            <div className="flex flex-1 flex-col">
               <h3 className="text-xl font-medium">{project.title}</h3>
               <p className="mt-2 font-mono text-xs text-zinc-400">
                 {project.stack.split(", ").join(" · ")}
@@ -27,7 +27,7 @@ export function SelectedWork() {
               <p className="mt-4 leading-[1.625] text-zinc-400">
                 {project.description}
               </p>
-              <p className="mt-5 flex gap-5 font-mono text-sm">
+              <p className="mt-auto flex gap-5 pt-5 font-mono text-sm">
                 {project.links.map((link) => (
                   <a
                     key={link.href}
